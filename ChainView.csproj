@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net8.0</TargetFramework>
+        <LangVersion>12</LangVersion>
+        <PackageVersion>2.1</PackageVersion>
+        <AssemblyVersion>2.1</AssemblyVersion>
+        <Copyright>Skyiah LLC</Copyright>
+        <Configurations>Debug;Release</Configurations>
+        <Platforms>AnyCPU</Platforms>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+        <PackageProjectUrl>https://skyiah.github.io</PackageProjectUrl>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+        <PlatformTarget>x64</PlatformTarget>
+        <DefineConstants>TRACE;DEBUG</DefineConstants>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <PlatformTarget>x64</PlatformTarget>
+        <Optimize>TRUE</Optimize>
+        <DefineConstants>TRACE</DefineConstants>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Avalonia" Version="12.2.1"/>
+        <PackageReference Include="Avalonia.Controls.WebView" Version="12.1.2"/>
+        <PackageReference Include="Avalonia.Desktop" Version="12.2.1"/>
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1"/>
+        <PackageReference Include="FluentModbus" Version="5.3.2"/>
+        <PackageReference Include="LLamaSharp" Version="0.30.0"/>
+        <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.30.0"/>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.12.0" />
+        <PackageReference Include="Microsoft.CodeAnalysis.Scripting" Version="5.12.0" />
+        <PackageReference Include="OpenCvSharp5" Version="5.1.0.20261125"/>
+    </ItemGroup>
+    <ItemGroup>
+      <ProjectReference Include="..\ChainFX\ChainFX.csproj" />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+    </PropertyGroup>
+</Project>

@@ -3,15 +3,15 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace ChainBox;
+namespace ChainView;
 
-public static class MediaUtility
+public static class DirectoryUtility
 {
     static readonly DirectoryInfo RootDir;
 
-    static MediaUtility()
+    static DirectoryUtility()
     {
-        RootDir = new DirectoryInfo("/media/");
+        RootDir = new DirectoryInfo("dat/");
         if (!RootDir.Exists)
         {
             RootDir.Create();

@@ -1,15 +1,15 @@
 [Unit]
-Description=ChainSee Sensing Box
+Description=ChainView Industrial Web Browser
 
 [Service]
 EnvironmentFile=/etc/environment
 Type=simple
 WorkingDirectory=/home/ubuntu
-ExecStart=/usr/bin/dotnet /home/ubuntu/lib/ChainSee.dll
+ExecStart=/usr/bin/dotnet /home/ubuntu/lib/ChainView.dll
 Restart=always
 RestartSec=10
 KillSignal=SIGINT
-SyslogIdentifier=chainsee
+SyslogIdentifier=chainview
 User=root
 
 [Install]

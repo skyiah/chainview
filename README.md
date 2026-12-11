@@ -1,6 +1,6 @@
-# Chain Box Utility
+# Chain View
 
-A pack of add-ons & extensions for edge controller and sensing box.
+An industrial Web browser that helps orchestrating field automation networks.
 
 ## Key Features
 
