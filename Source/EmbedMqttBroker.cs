@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Hosting;
 using MQTTnet.Server;
 
 namespace ChainView;
 
-public sealed class EmbeddedMqttBroker : IHostedService
+public sealed class EmbeddedMqttBroker 
 {
     private readonly MqttServer _server;
     private readonly IDriverRegistry _registry; // or a dedicated router

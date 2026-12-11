@@ -2,7 +2,6 @@
 using System.IO.Ports;
 using System.Linq;
 using System.Threading.Tasks;
-using ChainFX.Data;
 
 namespace ChainView.Aom;
 

@@ -1,26 +1,25 @@
 ﻿using System;
-using System.Threading;
-using System.Threading.Tasks;
-using ChainFX;
-
-namespace ChainView;
-
 using System.Collections.Concurrent;
 using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform;
+using Avalonia.Threading;
+
+namespace ChainView;
 
 public sealed class LocalWebViewBridge : IAmBridge, IDisposable
 {
     private readonly NativeWebView _webView;
-    
+
     private readonly ConcurrentDictionary<string, TaskCompletionSource<JsonElement>> _pending = new();
-    
+
     private readonly JsonSerializerOptions _json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
     // Windows fast-path cache
     private object? _coreWebView2; // ICoreWebView2 when available
-    
+
     private bool _useWebView2FastPath;
 
     public LocalWebViewBridge(NativeWebView webView)
@@ -75,7 +74,7 @@ public sealed class LocalWebViewBridge : IAmBridge, IDisposable
         }
 
         // Portable Avalonia path
-        Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
+        Dispatcher.UIThread.Post(async () =>
         {
             try
             {
@@ -168,10 +167,6 @@ public sealed class LocalWebViewBridge : IAmBridge, IDisposable
         // or the WinRT equivalent
     }
 
-    public Task<JsonElement> InvokeAsync(string cmd, JObj payload, CancellationToken ct = default)
-    {
-        throw new NotImplementedException();
-    }
 
     public void Dispose()
     {
