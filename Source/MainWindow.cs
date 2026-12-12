@@ -10,11 +10,13 @@ using Avalonia.Layout;
 public class MainWindow : Window
 {
     private readonly NativeWebView _webView;
+    
     private readonly TextBlock _statusText;
 
     public MainWindow()
     {
-        Title = "Edge Controller";
+        Icon = new WindowIcon("logo.ico");
+        Title = "ChainView Browser";
         Width = 1200;
         Height = 800;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -28,7 +30,7 @@ public class MainWindow : Window
         // WebView – majority of the window
         _webView = new NativeWebView
         {
-            Source = new Uri("https://www.skyiah.com/am/2/")
+            Source = new Uri("https://www.skyiah.com/am/2/base")
         };
         _webView.NavigationCompleted += async (_, e) =>
         {
