@@ -6,7 +6,7 @@ using FluentModbus;
 
 namespace ChainView;
 
-public class ModbusClient
+public class ModbusBridge : IBridge
 {
     async Task tcp()
     {

@@ -1,10 +1,33 @@
 ﻿using System.Threading.Tasks;
-using ChainView.Aom;
+using ChainView;
+using Task = System.Threading.Tasks.Task;
 
 namespace ChainView;
 
 public abstract class AmDriver
 {
+    
+    // filtering attributes
+    
+    // bus type: serial , ethernet
+    
+    // direction: poll, event
+    
+    // serial
+    //      poll ->
+    //          modbus rtu
+    //          lora transparent
+    //      event ->
+    //          slcan
+    // ethernet
+    //      poll ->
+    //          modbus tcp
+    //          custom tcp socket
+    //      event ->
+    //          mqtt
+
+    public ITransport Context { get; }
+
     public AmBus Buses => 0;
 
     public virtual bool CanRead => false;
@@ -13,7 +36,7 @@ public abstract class AmDriver
 
     public abstract bool Match(AmNode node);
 
-    public abstract Task ReadAsync(AmBranch branch, AmNode node);
+    public abstract Task ReadAsync(AmPort port, AmNode node);
 
-    public virtual Task WriteAsync(AmBranch branch, AmNode node) => Task.CompletedTask;
+    public virtual Task WriteAsync(AmPort port, AmNode node) => Task.CompletedTask;
 }

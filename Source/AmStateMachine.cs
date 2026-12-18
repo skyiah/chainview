@@ -1,29 +1,80 @@
 ﻿using System;
-using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
-using ChainView.Aom;
+using System.Threading.Tasks;
 
 namespace ChainView;
 
-public sealed class ScanCycle : IDisposable
+public sealed class AmStateMachine : IDisposable
 {
-    private readonly Thread _thread;
-    private readonly CancellationTokenSource _cts = new();
+    /// <summary>
+    /// continuous scanning cycles
+    /// </summary>
+    readonly Thread scanner;
+
+    private readonly CancellationTokenSource cts = new();
+
     // private readonly BlockingCollection<ScanWorkItem> _inbox = new();
 
-    // single-threaded world
-    private readonly StateMachineModel _model;
+    public Dictionary<string, IoPort> PortInfos { get; } = new();
+
+    public Dictionary<string, AmPort> Ports { get; } = new();
+
+    public Dictionary<string, ITransport> Transports { get; } = new();
+
+    private readonly List<TaskAct> Tasks = new();
+
+    public async Task RunScanLoopAsync(CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            var active = Ports.Values.Where(u => u.Started).ToList();
+            if (active.Count == 0)
+            {
+                await Task.Delay(50, ct);
+                continue;
+            }
+
+            // read
+            await Task.WhenAll(active.Select(u => u.ScanAsync(false)));
+
+            // triggers
+            foreach (var u in active)
+                EvaluateTriggers(u);
+
+            // advance all running tasks one step
+            for (int i = Tasks.Count - 1; i >= 0; i--)
+                if (!Tasks[i].Step())
+                    Tasks.RemoveAt(i);
+
+            // write
+            // await System.Threading.Tasks.Task.WhenAll(active.Select(u => u.ScanAsync(true)));
+        }
+    }
+
+    public void Enqueue(TaskAct act) => Tasks.Add(act);
+
+    private void EvaluateTriggers(AmPort port)
+    {
+        /* call each task’s triggers */
+    }
+
     private readonly IDriverRegistry _drivers;
     // private readonly IScriptEngine _scripts;
 
-    public ScanCycle(StateMachineModel model, IDriverRegistry drivers)
+    public AmStateMachine(AmStateMachine model, IDriverRegistry drivers)
     {
-        _model = model;
+        // this.model = model;
         _drivers = drivers;
         // _scripts = scripts;
 
-        _thread = new Thread(Run) { IsBackground = true, Name = "ScanCycle" };
-        _thread.Start();
+        scanner = new Thread(Run)
+        {
+            IsBackground = true,
+            Name = "ScanCycle"
+        };
+        scanner.Start();
     }
 
     // public void Post(ScanWorkItem item) => _inbox.Add(item); // from other threads
@@ -31,7 +82,7 @@ public sealed class ScanCycle : IDisposable
     private void Run()
     {
         // optional: set thread priority / affinity here if required
-        while (!_cts.IsCancellationRequested)
+        while (!cts.IsCancellationRequested)
         {
             // 1. drain any external work (config changes, forced scans, etc.)
             // while (_inbox.TryTake(out var item))
@@ -49,7 +100,7 @@ public sealed class ScanCycle : IDisposable
         }
     }
 
-    private StateTree ExecuteScan()
+    private AmStateMachine ExecuteScan()
     {
         // ----- 1. Read phase -----
         // Snapshot inputs from every bound driver into the model.
@@ -78,5 +129,5 @@ public sealed class ScanCycle : IDisposable
         throw new NotImplementedException();
     }
 
-    public event EventHandler<StateTree>? StateTreeReady;
+    public event EventHandler<AmStateMachine>? StateTreeReady;
 }

@@ -2,11 +2,11 @@
 using System.Collections;
 using System.Threading.Tasks;
 
-namespace ChainView.Aom;
+namespace ChainView;
 
 public class TaskAct
 {
-    public AmTask Task { get; }
+    public AmTask Code { get; }
 
     public IEnumerator Enumerator { get; }
 
@@ -22,9 +22,9 @@ public class TaskAct
 
     public object? ResumeValue { get; set; }
 
-    public TaskAct(AmTask task, IEnumerator enumerator, TaskAct? caller = null)
+    public TaskAct(AmTask code, IEnumerator enumerator, TaskAct? caller = null)
     {
-        Task = task;
+        Code = code;
         Enumerator = enumerator;
         Caller = caller;
     }

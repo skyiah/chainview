@@ -11,12 +11,15 @@ namespace ChainView;
 
 public class CameraService : IAsyncDisposable
 {
-    private CaptureDevice? _device;
-    private readonly object _frameLock = new();
-    private byte[]? _latestJpeg; // latest frame for VLM
-    private WriteableBitmap? _previewBitmap;
+    private CaptureDevice _device;
 
-    public WriteableBitmap? PreviewBitmap
+    private readonly object _frameLock = new();
+
+    private byte[] _latestJpeg; // latest frame for VLM
+
+    private WriteableBitmap _previewBitmap;
+
+    public WriteableBitmap PreviewBitmap
     {
         get
         {
@@ -27,15 +30,12 @@ public class CameraService : IAsyncDisposable
     public async Task StartAsync(CancellationToken ct = default)
     {
         var devices = new CaptureDevices();
-        var descriptor = devices.EnumerateDescriptors()
-            .FirstOrDefault(d => d.Characteristics.Length > 0);
-
+        var descriptor = devices.EnumerateDescriptors().FirstOrDefault(d => d.Characteristics.Length > 0);
         if (descriptor == null)
             throw new InvalidOperationException("No camera found");
 
         // Prefer JPEG if available (best for VLM), else first format
-        var format = descriptor.Characteristics
-                         .FirstOrDefault(c => c.PixelFormat == PixelFormats.JPEG)
+        var format = descriptor.Characteristics.FirstOrDefault(c => c.PixelFormat == PixelFormats.JPEG)
                      ?? descriptor.Characteristics[0];
 
         _device = await descriptor.OpenAsync(format, OnFrameArrivedAsync, ct);
@@ -70,7 +70,7 @@ public class CameraService : IAsyncDisposable
     /// <summary>
     /// Get current frame as JPEG bytes for Qwen3-VL / LLamaSharp.
     /// </summary>
-    public byte[]? CaptureLatestJpeg()
+    public byte[] CaptureLatestJpeg()
     {
         lock (_frameLock)
             return _latestJpeg?.ToArray();

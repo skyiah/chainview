@@ -1,11 +1,10 @@
 ﻿using System.Data;
-using System.IO.Ports;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace ChainView.Aom;
+namespace ChainView;
 
-public class AmBranch : AmNode
+public class AmPort : AmNode
 {
     public string Key { get; }
 
@@ -13,12 +12,10 @@ public class AmBranch : AmNode
 
     public bool Started { get; set; }
 
-    // public AmBusProfile? BusProfile { get; }
-
     // serial port fields (System.IO.Ports.SerialPort or your abstraction)
-    private SerialPort? _port;
+    private IoPort? ioPort;
 
-    public AmBranch(string key, object schema, object deploy) : base(null, key, schema)
+    public AmPort(string key, object schema, object deploy) : base(null, key, schema)
     {
         Key = key;
         // bus, pos, heading, tip, enabled from deploy/schema
@@ -49,7 +46,7 @@ public class AmBranch : AmNode
                 node.Status = AmStatus.Warning;
             }
         }
-        foreach (var child in node.Members.Values.OfType<AmNode>())
+        foreach (var child in node._children.Values.OfType<AmNode>())
             await ScanNodeAsync(child, writePhase);
     }
 

@@ -1,15 +1,16 @@
 ﻿using System.Collections.Generic;
 
-namespace ChainView.Aom;
+namespace ChainView;
 
 public class ScriptGlobals
 {
-    public AmBranch Branch { get; }
+    public AmPort Port { get; }
+
     public object? Arg { get; }
 
-    public ScriptGlobals(AmBranch branch, object? arg = null)
+    public ScriptGlobals(AmPort port, object? arg = null)
     {
-        Branch = branch;
+        Port = port;
         Arg = arg;
     }
 

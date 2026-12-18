@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace ChainView.Aom;
+namespace ChainView;
 
 public abstract class AmState
 {
@@ -27,7 +27,7 @@ public abstract class AmState
         Name = name;
         // range / enum parsing omitted for brevity – same logic as JS
         if (!string.IsNullOrEmpty(expr))
-            _exprFn = TaskCompiler.CompileExpression(expr); // see below
+            _exprFn = AmCompiler.CompileExpression(expr); // see below
     }
 
     public object? EvalExpr() => _exprFn?.Invoke();

@@ -1,4 +1,4 @@
-﻿namespace ChainView.Aom;
+﻿namespace ChainView;
 
 public enum AmStatus
 {

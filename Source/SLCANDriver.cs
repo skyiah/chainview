@@ -1,10 +1,11 @@
-﻿using System.Threading;
+﻿using System;
+using System.Threading;
 using System.Threading.Tasks;
-using ChainView.Aom;
+using Task = System.Threading.Tasks.Task;
 
 namespace ChainView;
 
-public sealed class SLCANDriver : IDriver
+public sealed class SLCANDriver : AmDriver
 {
     private readonly ISerialPort _port; // your abstraction over SerialPort
 
@@ -22,14 +23,14 @@ public sealed class SLCANDriver : IDriver
     }
 
     // ----- called on the scan thread -----
-    public void ReadInto(StateMachineModel model)
+    public void ReadInto(AmStateMachine model)
     {
         // // drain everything that arrived since the last scan
         // while (_rxQueue.Reader.TryRead(out var frame))
         //     model.ApplyInput(Bindings, frame);   // fill node fields
     }
 
-    public void WriteFrom(StateMachineModel model)
+    public void WriteFrom(AmStateMachine model)
     {
         // var frames = model.CollectOutputs(Bindings);
         // lock (_txLock)
@@ -37,6 +38,16 @@ public sealed class SLCANDriver : IDriver
         //     foreach (var f in frames)
         //         _port.Write(SlcanEncoder.Encode(f));
         // }
+    }
+
+    public override bool Match(AmNode node)
+    {
+        throw new NotImplementedException();
+    }
+
+    public override Task ReadAsync(AmPort port, AmNode node)
+    {
+        throw new NotImplementedException();
     }
 
     public async Task<bool> TryBindAsync(AmNode node, CancellationToken ct)
@@ -48,18 +59,19 @@ public sealed class SLCANDriver : IDriver
 
     public ValueTask DisposeAsync()
     {
-        throw new System.NotImplementedException();
+        throw new NotImplementedException();
     }
 
     public string StableId { get; }
     public bool IsActive { get; }
+
     public Task StartAsync(CancellationToken ct = default)
     {
-        throw new System.NotImplementedException();
+        throw new NotImplementedException();
     }
 
     public Task StopAsync(CancellationToken ct = default)
     {
-        throw new System.NotImplementedException();
+        throw new NotImplementedException();
     }
 }

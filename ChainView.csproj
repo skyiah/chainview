@@ -13,7 +13,7 @@
     </PropertyGroup>
     <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
         <PlatformTarget>x64</PlatformTarget>
-        <DefineConstants>TRACE;DEBUG</DefineConstants>
+        <DefineConstants>TRACE</DefineConstants>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Configuration)' == 'Release'">
         <PlatformTarget>x64</PlatformTarget>
@@ -34,6 +34,12 @@
         <PackageReference Include="MQTTnet" Version="5.2.0.1603" />
         <PackageReference Include="MQTTnet.Server" Version="5.2.0.1603" />
     </ItemGroup>
+    <ItemGroup>
+      <Folder Include="Source\HAL\" />
+    </ItemGroup>
+    <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
+        <DefineConstants>$(DefineConstants);WINDOWS</DefineConstants>
+    </PropertyGroup>
     <PropertyGroup>
         <ApplicationManifest>app.manifest</ApplicationManifest>
     </PropertyGroup>

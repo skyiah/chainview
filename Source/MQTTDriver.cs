@@ -2,11 +2,12 @@
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
-using ChainView.Aom;
+using ChainView;
+using Task = System.Threading.Tasks.Task;
 
 namespace ChainView;
 
-public sealed class MqttDriver : IDriver
+public sealed class MqttDriver : AmDriver
 {
     private readonly Channel<(string Topic, byte[] Payload)> _inbox = Channel.CreateUnbounded<(string, byte[])>();
 
@@ -17,17 +18,15 @@ public sealed class MqttDriver : IDriver
     public void EnqueueIncoming(string topic, ReadOnlyMemory<byte> payload)
         => _inbox.Writer.TryWrite((topic, payload.ToArray()));
 
-    // ----- scan thread -----
-    public void ReadInto(StateMachineModel model)
+
+    public override bool Match(AmNode node)
     {
-        // while (_inbox.Reader.TryRead(out var msg))
-        //     model.ApplyInput(Bindings, msg.Topic, msg.Payload);
+        throw new NotImplementedException();
     }
 
-    public void WriteFrom(StateMachineModel model)
+    public override Task ReadAsync(AmPort port, AmNode node)
     {
-        // foreach (var (topic, payload) in model.CollectMqttOutputs(Bindings))
-        //     _server.InjectApplicationMessage(/* publish back out */);
+        throw new NotImplementedException();
     }
 
     public Task<bool> TryBindAsync(AmNode node, CancellationToken ct)

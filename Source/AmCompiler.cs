@@ -5,13 +5,13 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Scripting;
 using Microsoft.CodeAnalysis.Scripting;
 
-namespace ChainView.Aom;
+namespace ChainView;
 
-public static class TaskCompiler
+public static class AmCompiler
 {
     private static readonly ScriptOptions Options = ScriptOptions.Default
-        .WithReferences(typeof(object).Assembly, typeof(AmBranch).Assembly)
-        .WithImports("System", "System.Collections", "ChainAm");
+        .WithReferences(typeof(object).Assembly, typeof(AmPort).Assembly)
+        .WithImports("System", "System.Collections", "ChainView");
 
     public static Func<ScriptGlobals, IEnumerator> CompileRoutine(string userCode)
     {
@@ -33,9 +33,9 @@ public static class TaskCompiler
         return g => runner(g).GetAwaiter().GetResult();
     }
 
-    public static Func<object?> CompileExpression(string expr)
+    public static Func<object> CompileExpression(string expr)
     {
-        var script = CSharpScript.Create<object?>(expr, Options);
+        var script = CSharpScript.Create<object>(expr, Options);
         script.Compile();
         var runner = script.CreateDelegate();
         return () => runner(null).GetAwaiter().GetResult();

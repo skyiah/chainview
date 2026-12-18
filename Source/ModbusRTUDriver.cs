@@ -1,13 +1,15 @@
 ﻿using System.Threading;
 using System.Threading.Tasks;
-using ChainView.Aom;
+using ChainView;
 using FluentModbus;
+using Task = System.Threading.Tasks.Task;
 
 namespace ChainView;
 
-public sealed class ModbusRtuDriver : IDriver
+public sealed class ModbusRtuDriver : AmDriver
 {
     private readonly ISerialPort _port;
+    
     private readonly ModbusRtuClient _client; // FluentModbus
 
     public string CommunicationKind => "modbus-rtu";
@@ -19,7 +21,7 @@ public sealed class ModbusRtuDriver : IDriver
         // wire the client’s stream to the serial port
     }
 
-    public void ReadInto(StateMachineModel model)
+    public void ReadInto(AmStateMachine model)
     {
         // foreach (var binding in Bindings)
         // {
@@ -29,7 +31,7 @@ public sealed class ModbusRtuDriver : IDriver
         // }
     }
 
-    public void WriteFrom(StateMachineModel model)
+    public void WriteFrom(AmStateMachine model)
     {
         // foreach (var binding in Bindings)
         // {
@@ -52,6 +54,16 @@ public sealed class ModbusRtuDriver : IDriver
         //     return false;
         // }
         return true;
+    }
+
+    public override bool Match(AmNode node)
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public override Task ReadAsync(AmPort port, AmNode node)
+    {
+        throw new System.NotImplementedException();
     }
 
     public ValueTask DisposeAsync()

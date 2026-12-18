@@ -1,6 +1,6 @@
 ﻿namespace ChainView;
 
-public class StateTree
+public enum AmTrend
 {
     
 }
