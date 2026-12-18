@@ -6,6 +6,16 @@ using FluentModbus;
 
 namespace ChainView;
 
+
+/// <summary>
+/// 
+/// LoRa Transparent
+/// 
+/// 9600
+/// 38400
+/// 115200
+/// 
+/// </summary>
 public class ModbusBridge : IBridge
 {
     async Task tcp()

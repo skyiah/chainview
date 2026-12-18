@@ -4,7 +4,10 @@ using System.IO.Ports;
 
 namespace ChainView;
 
-public class LoRaBridge : IBridge
+/// <summary>
+/// custom serial protocol
+/// </summary>
+public class SerialBridge : IBridge
 {
     private readonly SerialPort _port;
 

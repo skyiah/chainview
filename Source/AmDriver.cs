@@ -15,14 +15,15 @@ public abstract class AmDriver
     
     // serial
     //      poll ->
-    //          modbus rtu
-    //          lora transparent
+    //          modbus rtu / lora transparent
+    //          custom rtu / lora transparent
     //      event ->
     //          slcan
     // ethernet
     //      poll ->
     //          modbus tcp
     //          custom tcp socket
+    //          bacnet/ip
     //      event ->
     //          mqtt
 

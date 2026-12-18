@@ -21,11 +21,16 @@ Our platform combines a cloud-native web application with a native Avalonia host
 This maps cleanly onto the I/O layer that sits between IoPort and the Automation Object Model.
 Serial
 
-Poll: Modbus RTU, LoRa transparent
+## Transports & Access Patterns
+
+---
+
+Serial
+
+Poll: Modbus RTU / LoRa transparent, Custom RTU / LoRa transparent
 Event: SLCAN
 
 Ethernet
 
-Poll: Modbus TCP, custom TCP socket
+Poll: Modbus TCP, Custom TCP socket, BACnet/IP
 Event: MQTT
-
