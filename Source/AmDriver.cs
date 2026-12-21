@@ -1,18 +1,22 @@
-﻿using System.Threading.Tasks;
-using ChainView;
-using Task = System.Threading.Tasks.Task;
+﻿using Task = System.Threading.Tasks.Task;
 
 namespace ChainView;
 
 public abstract class AmDriver
 {
-    
+    readonly string[] states;
+
+    protected AmDriver(params string[] states)
+    {
+        this.states = states;
+    }
+
     // filtering attributes
-    
+
     // bus type: serial , ethernet
-    
+
     // direction: poll, event
-    
+
     // serial
     //      poll ->
     //          modbus rtu / lora transparent
@@ -27,7 +31,7 @@ public abstract class AmDriver
     //      event ->
     //          mqtt
 
-    public ITransport Context { get; }
+    public AmTransport Context { get; }
 
     public AmBus Buses => 0;
 

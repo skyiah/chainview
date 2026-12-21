@@ -5,7 +5,7 @@ using MQTTnet.Server;
 
 namespace ChainView;
 
-public sealed class EmbeddedMqttBroker 
+public sealed class MqttTransport : AmTransport
 {
     private readonly MqttServer _server;
     private readonly IDriverRegistry _registry; // or a dedicated router

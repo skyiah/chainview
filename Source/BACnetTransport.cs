@@ -1,5 +1,4 @@
-﻿using System;
-using System.IO.BACnet;
+﻿using System.IO.BACnet;
 using System.Linq;
 using System.Net;
 
@@ -8,12 +7,12 @@ namespace ChainView;
 // Assumes a BACnet library such as System.IO.BACnet or equivalent
 // Adjust types (BacnetClient, BacnetObjectId, BacnetPropertyIds, etc.) to match the package you added.
 
-public class BACnetBridge : IDisposable, IBridge
+public class BACnetTransport : AmTransport
 {
     private readonly BacnetClient _client;
     private bool _started;
 
-    public BACnetBridge(int localPort = 0xBAC0)
+    public BACnetTransport(int localPort = 0xBAC0)
     {
         var transport = new BacnetIpUdpProtocolTransport(localPort);
         _client = new BacnetClient(transport);
@@ -33,12 +32,7 @@ public class BACnetBridge : IDisposable, IBridge
         _started = false;
     }
 
-    public object? Read(
-        IPAddress deviceAddress,
-        uint deviceInstance,
-        BacnetObjectTypes objectType,
-        uint objectInstance,
-        BacnetPropertyIds propertyId)
+    public object Read(IPAddress deviceAddress, uint deviceInstance, BacnetObjectTypes objectType, uint objectInstance, BacnetPropertyIds propertyId)
     {
         var address = new BacnetAddress(BacnetAddressTypes.IP, deviceAddress.ToString());
         var objectId = new BacnetObjectId(objectType, objectInstance);

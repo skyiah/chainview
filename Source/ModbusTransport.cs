@@ -16,7 +16,7 @@ namespace ChainView;
 /// 115200
 /// 
 /// </summary>
-public class ModbusBridge : IBridge
+public class ModbusTransport : AmTransport
 {
     async Task tcp()
     {

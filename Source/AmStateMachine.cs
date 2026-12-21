@@ -21,7 +21,7 @@ public sealed class AmStateMachine : IDisposable
 
     public Dictionary<string, AmPort> Ports { get; } = new();
 
-    public Dictionary<string, ITransport> Transports { get; } = new();
+    public Dictionary<string, AmTransport> Transports { get; } = new();
 
     private readonly List<TaskAct> Tasks = new();
 

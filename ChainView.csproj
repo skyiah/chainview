@@ -26,6 +26,7 @@
         <PackageReference Include="Avalonia.Desktop" Version="12.2.1"/>
         <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1"/>
         <PackageReference Include="BACnet" Version="4.0.0" />
+        <PackageReference Include="EEIP.NetStandard" Version="1.0.2" />
         <PackageReference Include="FlashCap" Version="1.14.0" />
         <PackageReference Include="FluentModbus" Version="5.3.2"/>
         <PackageReference Include="LLamaSharp" Version="0.30.0"/>

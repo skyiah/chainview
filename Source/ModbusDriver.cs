@@ -1,20 +1,20 @@
-﻿using System.Threading;
+﻿using System;
+using System.Threading;
 using System.Threading.Tasks;
-using ChainView;
 using FluentModbus;
 using Task = System.Threading.Tasks.Task;
 
 namespace ChainView;
 
-public sealed class ModbusRtuDriver : AmDriver
+public sealed class ModbusDriver : AmDriver
 {
     private readonly ISerialPort _port;
-    
+
     private readonly ModbusRtuClient _client; // FluentModbus
 
     public string CommunicationKind => "modbus-rtu";
 
-    public ModbusRtuDriver(ISerialPort port, ModbusRtuClient client)
+    public ModbusDriver(ISerialPort port, ModbusRtuClient client)
     {
         _port = port;
         _client = client;
@@ -58,28 +58,29 @@ public sealed class ModbusRtuDriver : AmDriver
 
     public override bool Match(AmNode node)
     {
-        throw new System.NotImplementedException();
+        throw new NotImplementedException();
     }
 
     public override Task ReadAsync(AmPort port, AmNode node)
     {
-        throw new System.NotImplementedException();
+        throw new NotImplementedException();
     }
 
     public ValueTask DisposeAsync()
     {
-        throw new System.NotImplementedException();
+        throw new NotImplementedException();
     }
 
     public string StableId { get; }
     public bool IsActive { get; }
+
     public Task StartAsync(CancellationToken ct = default)
     {
-        throw new System.NotImplementedException();
+        throw new NotImplementedException();
     }
 
     public Task StopAsync(CancellationToken ct = default)
     {
-        throw new System.NotImplementedException();
+        throw new NotImplementedException();
     }
 }
