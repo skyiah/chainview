@@ -8,7 +8,6 @@ namespace ChainView;
 public sealed class MqttTransport : AmTransport
 {
     private readonly MqttServer _server;
-    private readonly IDriverRegistry _registry; // or a dedicated router
 
     public async Task StartAsync(CancellationToken ct)
     {
@@ -22,12 +21,6 @@ public sealed class MqttTransport : AmTransport
         var topic = e.ApplicationMessage.Topic;
         var payload = e.ApplicationMessage.Payload;
 
-        // hand to every MQTT driver that claims this topic/node
-        foreach (var driver in _registry.DriversOfKind("mqtt"))
-        {
-            // if (driver is MqttDriver mqtt && mqtt.Matches(topic))
-            //     mqtt.EnqueueIncoming(topic, payload);
-        }
 
         // optionally still deliver to other subscribers if you want
         // e.ProcessPublish = true;

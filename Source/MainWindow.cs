@@ -116,12 +116,6 @@ public class MainWindow : Window
         return tcs.Task;
     }
 
-    public async Task<AmStateMachine> GetStateTreeAsync(CancellationToken ct = default)
-    {
-        // var result = await InvokeAsync("getStateTree", default, ct).ConfigureAwait(false);
-        // return result.Deserialize<StateTree>(_json)!;
-        return null;
-    }
 
     // ---------- messaging ----------
 
@@ -172,7 +166,6 @@ public class MainWindow : Window
                 ev.GetString() == "stateTree" &&
                 root.TryGetProperty("result", out var treeEl))
             {
-                var tree = treeEl.Deserialize<AmStateMachine>(_json);
                 // if (tree is not null)
                 //     StateTreePushed?.Invoke(this, tree);
                 return;
